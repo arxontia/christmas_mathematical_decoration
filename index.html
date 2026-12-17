@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Χριστουγεννιάτικα μαθηματικά στολίδια</title>
+<meta name="claude:search" content="Διαδραστική σελίδα γεωμετρίας για μαθητές γυμνασίου με πέντε χριστουγεννιάτικα στολίδια από τρίγωνα και τετράπλευρα. Ο μαθητής αλλάζει γωνίες με ρυθμιστικά, σέρνει και περιστρέφει τρίγωνα, διπλώνει ένα τετράεδρο σε 3D και απαντά σε ερωτήσεις με άμεσο έλεγχο. Σκούρο πράσινο, κόκκινο και χρυσό, σαν εορταστικό εργαστήρι μαθηματικών. Interactive geometry lab, Christmas ornaments, rhombus star, kite star, tetrahedron net.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1b15);--ink:light-dark(#13231c,#eaf2ed);--mute:light-dark(#4c5e56,#a9bcb3);--green:light-dark(#145c43,#0e3d2d);--leaf:light-dark(#1f7a57,#3fae80);--red:light-dark(#c42f2f,#ff7469);--gold:#e3a82b;--panel:light-dark(#eef5f1,#132a20);--line:light-dark(#c9d9d0,#2a4a3d);--card:light-dark(#ffffff,#0f2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;gap:8px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);max-width:16ch}
+.hero p{max-width:60ch;margin:10px 0 0;color:#e7f1ec;font-size:17px}
+.hero svg{width:100%;height:auto;display:block;margin-top:6px}
+.hero a{color:#fff}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sw 3.6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px)}}
+.orn-link{cursor:pointer}
+.orn-link:hover polygon,.orn-link:focus polygon{stroke:#fff;stroke-width:2.2}
+</style>
+<header class="band hero" id="top">
+  <div id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Χριστουγεννιάτικα στολίδια από τρίγωνα και τετράπλευρα</h1>
+    <p>Πέντε στολίδια, πέντε μικρά εργαστήρια γεωμετρίας. Άλλαξε γωνίες, σύρε σχήματα, δίπλωσε το τετράεδρο και κέρδισε ένα αστεράκι για κάθε σωστή απάντηση. Πάτησε ένα στολίδι για να ξεκινήσεις.</p>
+    <svg id="heroSvg" viewBox="0 0 1000 330" role="img" aria-label="Πέντε στολίδια κρέμονται από μια γιρλάντα: αστέρι από ρόμβους, δέντρο, αστέρι από τρίγωνα, τετράεδρο, αστέρι από χαρταετούς"></svg>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.bar nav a{padding:9px 13px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.bar nav a:hover{background:var(--line)}
+.score{font-weight:700;color:var(--red);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.score b{font-size:22px;color:var(--gold)}
+.reset{border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <nav aria-label="Στολίδια">
+      <a href="#rombos">Ρόμβοι</a><a href="#dentro">Δέντρο</a><a href="#trigona">Δύο τρίγωνα</a><a href="#tetraedro">Τετράεδρο</a><a href="#xartaetoi">Χαρταετοί</a>
+    </nav>
+    <div class="score" aria-live="polite"><b>★</b><span id="score">0 / 0</span></div>
+    <button class="reset" id="reset" type="button">Από την αρχή</button>
+  </div>
+</div>
+
+<style>
+.lab{border-bottom:1px solid var(--line)}
+.lab:nth-of-type(even){background:var(--panel)}
+.lab .wrap{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.lab .wrap{grid-template-columns:minmax(0,1fr)}}
+.lab h2{font-size:clamp(30px,3.8vw,44px);color:var(--green)}
+:root[data-theme=dark] .lab h2{color:#7fd3ad}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lab h2{color:#7fd3ad}}
+.kind{color:var(--red);font-weight:600;margin:6px 0 14px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;position:relative}
+.stage svg{width:100%;height:auto;display:block;touch-action:none;max-height:560px}
+.ctl{display:grid;gap:12px;margin:14px 0}
+.ctl label{display:grid;gap:4px;font-weight:600}
+.ctl .val{color:var(--red);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.tog{display:flex;gap:8px;flex-wrap:wrap}
+.tog button,.btn{border:2px solid var(--green);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.tog button[aria-pressed=true]{background:var(--green);color:#fff}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.read{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.read div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;flex:1 1 110px}
+.read small{display:block;color:var(--mute);font-size:13px}
+.read strong{font-size:28px;font-family:Literata,Georgia,serif}
+.msg{font-weight:700;min-height:1.6em;margin:6px 0}
+.msg.ok{color:var(--leaf)}.msg.no{color:var(--red)}
+.how{margin:0;padding-left:20px;color:var(--mute)}
+.quiz{display:grid;gap:12px;margin-top:18px}
+.quiz h3{font-size:22px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.q p{margin:0 0 8px;font-weight:600}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q input{width:110px;min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.q .opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px}
+.q .opt.sel{border-color:var(--green)}
+.q .fb{margin:8px 0 0;font-weight:700}
+.q.done{border-color:var(--leaf)}
+.q.done .fb{color:var(--leaf)}.q .fb.no{color:var(--red)}
+.q details{margin-top:6px;color:var(--mute)}
+.q summary{cursor:pointer;min-height:32px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+
+<section class="band lab" id="rombos">
+  <div class="wrap">
+    <div>
+      <h2>Αστέρι από ρόμβους</h2>
+      <p class="kind">Ρόμβος · γωνίες γύρω από σημείο</p>
+      <div class="stage"><svg id="rSvg" viewBox="-230 -230 460 460" role="img" aria-label="Ρόμβοι τοποθετημένοι γύρω από ένα κέντρο"></svg></div>
+    </div>
+    <div>
+      <div class="ctl">
+        <label for="rA">Οξεία γωνία α του ρόμβου: <span class="val" id="rAv">45°</span>
+          <input type="range" id="rA" min="20" max="90" step="1" value="45"></label>
+      </div>
+      <div class="tog"><button type="button" class="btn main" id="rPlay">▶ Τοποθέτησε έναν-έναν</button><button type="button" id="rDiag" aria-pressed="false">Διαγώνιοι</button></div>
+      <div class="read"><div><small>γωνία α</small><strong id="rRa">45°</strong></div><div><small>γωνία β = 180° − α</small><strong id="rRb">135°</strong></div><div><small>360° ÷ α</small><strong id="rRn">8</strong></div></div>
+      <p class="msg" id="rMsg" aria-live="polite"></p>
+      <p class="hint">Δοκίμασε 30°, 36°, 40°, 60°, 72°. Πότε κλείνει ακριβώς το αστέρι;</p>
+      <div class="quiz" id="q-rombos"><h3>Μαθηματικά πριν το ψαλίδι</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="dentro">
+  <div class="wrap">
+    <div>
+      <h2>Δέντρο από τραπέζια</h2>
+      <p class="kind">Ισόπλευρο τρίγωνο · ισοσκελή τραπέζια</p>
+      <div class="stage"><svg id="tSvg" viewBox="0 0 460 440" role="img" aria-label="Ισόπλευρο τρίγωνο χωρισμένο σε λωρίδες-τραπέζια"></svg></div>
+    </div>
+    <div>
+      <div class="ctl">
+        <label for="tN">Πόσα κομμάτια; <span class="val" id="tNv">4</span>
+          <input type="range" id="tN" min="2" max="7" step="1" value="4"></label>
+      </div>
+      <div class="tog"><button type="button" id="tSep" aria-pressed="false">Χώρισε τα κομμάτια</button><button type="button" id="tGrid" aria-pressed="true">Μικρά τρίγωνα</button><button type="button" id="tAng" aria-pressed="true">Γωνίες</button></div>
+      <div class="read"><div><small>μικρά τρίγωνα ανά κομμάτι</small><strong id="tCounts">1, 3, 5, 7</strong></div><div><small>σύνολο</small><strong id="tSum">16 = 4²</strong></div></div>
+      <p class="msg ok" id="tMsg"></p>
+      <div class="quiz" id="q-dentro"><h3>Μαθηματικά πριν το ψαλίδι</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="trigona">
+  <div class="wrap">
+    <div>
+      <h2>Αστέρι από δύο τρίγωνα</h2>
+      <p class="kind">Ισόπλευρο τρίγωνο · διάμεσοι · κέντρο βάρους</p>
+      <div class="stage"><svg id="gSvg" viewBox="-230 -230 460 460" role="img" aria-label="Δύο ισόπλευρα τρίγωνα· το κόκκινο σέρνεται και περιστρέφεται"></svg></div>
+      <p class="hint">Σύρε το κόκκινο τρίγωνο Β με το δάχτυλο ή το ποντίκι και γύρισέ το με το ρυθμιστικό, ώστε να σχηματιστεί το αστέρι.</p>
+    </div>
+    <div>
+      <div class="ctl">
+        <label for="gR">Περιστροφή του Β: <span class="val" id="gRv">20°</span>
+          <input type="range" id="gR" min="0" max="120" step="1" value="20"></label>
+      </div>
+      <div class="tog"><button type="button" id="gMed" aria-pressed="true">Διάμεσοι</button><button type="button" id="gCen" aria-pressed="true">Κέντρα βάρους</button><button type="button" class="btn main" id="gAuto">Βάλ' το στη θέση του</button></div>
+      <p class="msg" id="gMsg" aria-live="polite"></p>
+      <div class="quiz" id="q-trigona"><h3>Μαθηματικά πριν το ψαλίδι</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="tetraedro">
+  <div class="wrap">
+    <div>
+      <h2>Τετράεδρο-στολίδι</h2>
+      <p class="kind">Ανάπτυγμα · τμήμα που ενώνει τα μέσα δύο πλευρών</p>
+      <div class="stage"><svg id="eSvg" viewBox="-200 -190 400 380" role="img" aria-label="Ανάπτυγμα τετραέδρου που διπλώνεται σε τρεις διαστάσεις"></svg></div>
+      <p class="hint">Σύρε πάνω στο σχήμα για να το γυρίσεις.</p>
+    </div>
+    <div>
+      <div class="ctl">
+        <label for="eF">Δίπλωμα: <span class="val" id="eFv">0%</span>
+          <input type="range" id="eF" min="0" max="100" step="1" value="0"></label>
+      </div>
+      <div class="tog"><button type="button" class="btn main" id="ePlay">▶ Δίπλωσέ το</button><button type="button" id="eSpin" aria-pressed="false">Περιστροφή</button><button type="button" id="eMid" aria-pressed="true">Μέσα πλευρών</button></div>
+      <div class="read"><div><small>έδρες</small><strong id="eFa">4</strong></div><div><small>ακμές</small><strong id="eEd">6</strong></div><div><small>κορυφές</small><strong id="eVe">4</strong></div></div>
+      <p class="msg" id="eMsg" aria-live="polite"></p>
+      <div class="quiz" id="q-tetraedro"><h3>Μαθηματικά πριν το ψαλίδι</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="xartaetoi">
+  <div class="wrap">
+    <div>
+      <h2>Αστέρι από χαρταετούς</h2>
+      <p class="kind">Χαρταετός (δελτοειδές) · διαγώνιοι</p>
+      <div class="stage"><svg id="kSvg" viewBox="-230 -230 460 460" role="img" aria-label="Χαρταετοί γύρω από ένα κέντρο σχηματίζουν αστέρι"></svg></div>
+    </div>
+    <div>
+      <div class="ctl">
+        <label for="kN">Πόσοι χαρταετοί; <span class="val" id="kNv">5</span>
+          <input type="range" id="kN" min="3" max="10" step="1" value="5"></label>
+        <label for="kR">Μήκος της μύτης: <span class="val" id="kRv">2,6×</span>
+          <input type="range" id="kR" min="12" max="35" step="1" value="26"></label>
+      </div>
+      <div class="tog"><button type="button" id="kDiag" aria-pressed="true">Διαγώνιοι</button><button type="button" id="kLab" aria-pressed="true">Ονόματα κορυφών</button></div>
+      <div class="read"><div><small>γωνία Ο</small><strong id="kO">72°</strong></div><div><small>γωνίες Α = Β</small><strong id="kA">126°</strong></div><div><small>γωνία Κ</small><strong id="kT">36°</strong></div><div><small>άθροισμα</small><strong id="kS">360°</strong></div></div>
+      <div class="quiz" id="q-xartaetoi"><h3>Μαθηματικά πριν το ψαλίδι</h3></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{background:var(--green);color:#fff}
+.end .wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+@media(max-width:700px){.end .wrap{grid-template-columns:minmax(0,1fr)}}
+.end h2{font-size:clamp(28px,3.4vw,40px)}
+.end p{margin:6px 0 0;color:#e7f1ec}
+.end a.dl{background:var(--gold);color:#1b1405;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:999px;display:inline-block}
+.end small{display:block;margin-top:18px;color:#cfe3d9;font-size:14px}
+</style>
+<footer class="band end">
+  <div class="wrap">
+    <div>
+      <h2>Τύπωσε τα πρότυπα και φτιάξ' τα</h2>
+      <p>Έγχρωμα και ασπρόμαυρα πρότυπα σε ελληνικά και αγγλικά, σε πραγματικό μέγεθος. Τύπωσε στο 100%.</p>
+    </div>
+    <a class="dl" href="https://drive.google.com/file/d/1h5x-yNlG6S0CnWW81vj9NVkipUCbWARq/view?usp=drivesdk">Πρότυπα PDF</a>
+  </div>
+  <div class="wrap"><small>Ιδέα: Christina Michailidou · European School Luxembourg I · Generated by claude.ai</small></div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const R2D = 180 / Math.PI, D2R = Math.PI / 180;
+const f1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+const pts = a => a.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+const PAL = { red: '#d64541', green: '#2e8b5f', gold: '#e3a82b', mint: '#cfe9dc', rose: '#f6d3d0', sand: '#f7e6b8' };
+const toggle = (btn, fn) => btn.addEventListener('click', () => { btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') !== 'true'); fn(); });
+const on = b => b.getAttribute('aria-pressed') === 'true';
+
+/* ---------- snow ---------- */
+const snow = $('snow');
+snow.innerHTML = Array.from({ length: 26 }, (_, i) => `<span class="flake" style="left:${(i * 37) % 100}%;animation-duration:${7 + (i % 5) * 2}s;animation-delay:-${(i * 1.3) % 9}s;width:${3 + (i % 3) * 2}px;height:${3 + (i % 3) * 2}px"></span>`).join('');
+
+/* ---------- shapes ---------- */
+const rhombus = (s, a) => [[0, 0], [s, 0], [s + s * Math.cos(a), s * Math.sin(a)], [s * Math.cos(a), s * Math.sin(a)]];
+const rot = (p, t) => [p[0] * Math.cos(t) - p[1] * Math.sin(t), p[0] * Math.sin(t) + p[1] * Math.cos(t)];
+const kite = (r, R, th, ax) => [[0, 0], rot([r, 0], ax - th / 2), rot([R, 0], ax), rot([r, 0], ax + th / 2)];
+
+/* ---------- hero ---------- */
+{
+  const g = [];
+  g.push('<path d="M0 22 Q 250 70 500 30 T 1000 26" fill="none" stroke="#cfe3d9" stroke-width="2"/>');
+  for (let i = 0; i < 26; i++) {
+    const x = 20 + i * 38, y = 22 + 26 * Math.sin(i / 25 * Math.PI) * (i < 13 ? 1 : 0.6);
+    g.push(`<circle cx="${x}" cy="${y + 8}" r="5" fill="${['#ff8a7a', '#ffd36b', '#9be3c0'][i % 3]}"/>`);
+  }
+  const orns = [
+    { x: 110, len: 70, href: 'rombos', label: 'Ρόμβοι', draw: () => Array.from({ length: 8 }, (_, k) => `<polygon points="${pts(rhombus(34, 45 * D2R).map(p => rot(p, k * 45 * D2R - 112.5 * D2R)))}" fill="${k % 2 ? PAL.green : PAL.red}" stroke="#fff" stroke-width="1.2"/>`).join(''), cy: 68 },
+    { x: 310, len: 46, href: 'dentro', label: 'Δέντρο', draw: () => { let s = ''; const L = 150, h = L * Math.sqrt(3) / 2, n = 4; for (let i = 0; i < n; i++) { const y0 = -h / 2 + i * h / n, y1 = y0 + h / n, w0 = i * L / n / 2, w1 = (i + 1) * L / n / 2; s += `<polygon points="${pts(i ? [[-w0, y0], [w0, y0], [w1, y1], [-w1, y1]] : [[0, y0], [w1, y1], [-w1, y1]])}" fill="${i ? PAL.green : PAL.gold}" stroke="#fff" stroke-width="1.2"/>`; } return s + `<rect x="-9" y="${h / 2}" width="18" height="18" fill="#8a5a2b"/>`; }, cy: 70 },
+    { x: 500, len: 64, href: 'trigona', label: 'Δύο τρίγωνα', draw: () => { const R = 62; const t = k => [0, 1, 2].map(j => rot([0, -R], (j * 120 + k) * D2R)); return `<polygon points="${pts(t(0))}" fill="${PAL.green}" stroke="#fff" stroke-width="1.2"/><polygon points="${pts(t(60))}" fill="${PAL.red}" fill-opacity=".85" stroke="#fff" stroke-width="1.2"/>`; }, cy: 62 },
+    { x: 690, len: 40, href: 'tetraedro', label: 'Τετράεδρο', draw: () => `<polygon points="0,-62 -58,40 10,58" fill="${PAL.green}" stroke="#fff" stroke-width="1.2"/><polygon points="0,-62 10,58 60,34" fill="#1f6b4a" stroke="#fff" stroke-width="1.2"/><polygon points="0,-62 -58,40 60,34" fill="${PAL.gold}" fill-opacity="0" stroke="#fff" stroke-width="1" stroke-dasharray="4 3"/>`, cy: 64 },
+    { x: 885, len: 58, href: 'xartaetoi', label: 'Χαρταετοί', draw: () => Array.from({ length: 5 }, (_, k) => `<polygon points="${pts(kite(24, 66, 72 * D2R, (k * 72 - 90) * D2R))}" fill="${[PAL.red, PAL.green, PAL.gold, PAL.green, PAL.red][k]}" stroke="#fff" stroke-width="1.2"/>`).join(''), cy: 66 },
+  ];
+  orns.forEach((o, i) => {
+    const top = 30 + 10 * Math.sin(o.x / 1000 * Math.PI);
+    g.push(`<g transform="translate(${o.x},${top})"><a class="orn-link" href="#${o.href}" aria-label="${o.label}"><g class="sway" style="animation-delay:-${i * 0.7}s"><line x1="0" y1="0" x2="0" y2="${o.len}" stroke="#e7f1ec" stroke-width="1.5"/><circle cx="0" cy="${o.len}" r="3" fill="#e7f1ec"/><g transform="translate(0,${o.len + o.cy})">${o.draw()}</g></g></a></g>`);
+  });
+  $('heroSvg').innerHTML = g.join('');
+}
+
+/* ---------- quiz engine ---------- */
+const QZ = {
+  rombos: [
+    { q: 'Αν η οξεία γωνία είναι α = 45°, πόσες μοίρες είναι η αμβλεία γωνία β;', a: 135, sol: 'Δύο διαδοχικές γωνίες ρόμβου έχουν άθροισμα 180°, γιατί οι απέναντι πλευρές είναι παράλληλες: 180° − 45° = 135°.' },
+    { q: 'Πόσοι ρόμβοι των 45° χρειάζονται για να κλείσει το αστέρι;', a: 8, sol: 'Όλες οι γωνίες α συναντιούνται στο κέντρο: 8 × 45° = 360°, μια πλήρης στροφή.' },
+    { q: 'Τι γωνία σχηματίζουν οι διαγώνιοι ενός ρόμβου; (σε μοίρες)', a: 90, sol: 'Οι διαγώνιοι του ρόμβου είναι κάθετες (90°) και διχοτομούνται. Πάτα «Διαγώνιοι» για να το δεις.' },
+    { q: 'Πόσοι ρόμβοι χρειάζονται αν α = 30°;', a: 12, sol: '360° ÷ 30° = 12 ρόμβοι. Με α = 60° θα χρειάζονταν 6.' },
+  ],
+  dentro: [
+    { q: 'Πόσες μοίρες είναι κάθε γωνία του ισόπλευρου τριγώνου (κομμάτι 1);', a: 60, sol: 'Όλες οι γωνίες του ισόπλευρου τριγώνου είναι ίσες: 180° ÷ 3 = 60°.' },
+    { q: 'Πόσες μοίρες είναι κάθε αμβλεία γωνία ενός τραπεζίου του δέντρου;', a: 120, sol: 'Οι γωνίες στη μεγάλη βάση είναι 60°, οπότε οι γωνίες στη μικρή βάση είναι 180° − 60° = 120°.' },
+    { q: 'Ποιο είναι το άθροισμα των γωνιών ενός τραπεζίου;', a: 360, sol: '60° + 60° + 120° + 120° = 360°. Ή: μια διαγώνιος το χωρίζει σε δύο τρίγωνα, 2 × 180° = 360°.' },
+    { q: 'Με 4 κομμάτια, πόσα μικρά τρίγωνα σαν το κομμάτι 1 χωράνε στο 4ο κομμάτι;', a: 7, sol: 'Τα κομμάτια χωράνε 1, 3, 5, 7 μικρά τρίγωνα. Συνολικά 1 + 3 + 5 + 7 = 16 = 4².' },
+  ],
+  trigona: [
+    { q: 'Πώς λέγονται οι γραμμές που ενώνουν μια κορυφή με το μέσο της απέναντι πλευράς;', opts: ['Διαγώνιοι', 'Διάμεσοι', 'Μεσοκάθετοι'], a: 1, sol: 'Είναι οι διάμεσοι. Τέμνονται σε ένα σημείο, το κέντρο βάρους.' },
+    { q: 'Στο ισόπλευρο τρίγωνο, οι διάμεσοι είναι και ύψη και διχοτόμοι;', opts: ['Ναι', 'Όχι'], a: 0, sol: 'Ναι: κάθε διάμεσος είναι κάθετη στην πλευρά και χωρίζει τη γωνία των 60° σε 30° + 30°.' },
+    { q: 'Τι σχήμα σχηματίζεται στη μέση του αστεριού;', opts: ['Τετράγωνο', 'Κανονικό εξάγωνο', 'Ρόμβος'], a: 1, sol: 'Κανονικό εξάγωνο: 6 ίσες πλευρές και 6 γωνίες των 120°.' },
+    { q: 'Πόσες μοίρες είναι κάθε γωνία του εξαγώνου;', a: 120, sol: 'Άθροισμα γωνιών εξαγώνου: (6 − 2) × 180° = 720°, και 720° ÷ 6 = 120°.' },
+    { q: 'Πόσα ισόπλευρα τρίγωνα μετράς στο τελικό αστέρι;', a: 8, sol: '8: οι 6 μικρές μύτες και τα 2 μεγάλα τρίγωνα Α και Β.' },
+  ],
+  tetraedro: [
+    { q: 'Η πλευρά του μεγάλου τριγώνου είναι 12 cm. Πόσα cm είναι το τμήμα που ενώνει τα μέσα δύο πλευρών;', a: 6, sol: 'Είναι παράλληλο στην τρίτη πλευρά και ίσο με το μισό της: 12 ÷ 2 = 6 cm.' },
+    { q: 'Δύο μικρά τρίγωνα μαζί σχηματίζουν τετράπλευρο. Τι είδους;', opts: ['Ρόμβο', 'Ορθογώνιο', 'Τετράγωνο'], a: 0, sol: 'Ρόμβο: όλες οι πλευρές 6 cm, γωνίες 60° και 120°. Τρία μαζί κάνουν ισοσκελές τραπέζιο.' },
+    { q: 'Πόσες ακμές έχει το τετράεδρο;', a: 6, sol: '4 έδρες, 6 ακμές, 4 κορυφές. Έλεγχος Euler: 4 − 6 + 4 = 2.' },
+  ],
+  xartaetoi: [
+    { q: 'Με 5 χαρταετούς, πόσες μοίρες πρέπει να είναι η γωνία στο κέντρο;', a: 72, sol: '5 γωνίες γεμίζουν την πλήρη στροφή: 360° ÷ 5 = 72°.' },
+    { q: 'Ποιο είναι το άθροισμα των 4 γωνιών ενός χαρταετού;', a: 360, sol: 'Όπως κάθε τετράπλευρο: 360°. Δες το στο «άθροισμα» αν αλλάξεις τα ρυθμιστικά.' },
+    { q: 'Τι γωνία σχηματίζουν οι διαγώνιοι του χαρταετού;', a: 90, sol: 'Οι διαγώνιοι του χαρταετού είναι πάντα κάθετες (90°).' },
+    { q: 'Είναι ο ρόμβος χαρταετός;', opts: ['Ναι', 'Όχι'], a: 0, sol: 'Ναι, είναι ειδική περίπτωση χαρταετού με όλες τις πλευρές ίσες. Ο χαρταετός όμως συνήθως δεν είναι ρόμβος.' },
+  ],
+};
+const KEY = 'stolidia-el-v1';
+let solved = {};
+try { solved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { solved = {}; }
+const total = Object.values(QZ).reduce((s, a) => s + a.length, 0);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) {} };
+const score = () => { $('score').textContent = Object.keys(solved).length + ' / ' + total; };
+const renderQuiz = () => {
+  for (const [sec, list] of Object.entries(QZ)) {
+    const box = $('q-' + sec);
+    box.querySelectorAll('.q').forEach(n => n.remove());
+    list.forEach((it, i) => {
+      const id = sec + '-' + i, done = solved[id];
+      const d = document.createElement('div');
+      d.className = 'q' + (done ? ' done' : '');
+      const inp = it.opts ? it.opts.map((o, j) => `<button type="button" class="opt" data-j="${j}">${o}</button>`).join('') : `<input id="in-${id}" inputmode="decimal" aria-label="Απάντηση" autocomplete="off"><button type="button" class="btn chk">Έλεγχος</button>`;
+      d.innerHTML = `<p>${i + 1}. ${it.q}</p><div class="row">${inp}</div><p class="fb" aria-live="polite">${done ? '★ Σωστό!' : ''}</p><details><summary>Δείξε τη λύση</summary>${it.sol}</details>`;
+      const fb = d.querySelector('.fb');
+      const right = () => { solved[id] = 1; save(); score(); d.classList.add('done'); fb.className = 'fb'; fb.textContent = '★ Σωστό! Κέρδισες ένα αστεράκι.'; };
+      const wrong = t => { fb.className = 'fb no'; fb.textContent = t; };
+      if (it.opts) {
+        d.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+          d.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+          +b.dataset.j === it.a ? right() : wrong('Όχι ακόμα. Ξαναδοκίμασε!');
+        }));
+      } else {
+        const input = d.querySelector('input');
+        const chk = () => {
+          const v = parseFloat(input.value.replace(',', '.').replace(/[^\d.\-]/g, ''));
+          if (isNaN(v)) return wrong('Γράψε έναν αριθμό.');
+          Math.abs(v - it.a) < 0.01 ? right() : wrong(v > it.a ? 'Λίγο μεγάλο. Ξαναδοκίμασε!' : 'Λίγο μικρό. Ξαναδοκίμασε!');
+        };
+        d.querySelector('.chk').addEventListener('click', chk);
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') chk(); });
+      }
+      box.appendChild(d);
+    });
+  }
+  score();
+};
+renderQuiz();
+$('reset').addEventListener('click', () => { solved = {}; save(); renderQuiz(); });
+
+/* ---------- 1. rhombi ---------- */
+{
+  const svg = $('rSvg'), A = $('rA'), diag = $('rDiag');
+  let shown = null, timer = null;
+  const draw = () => {
+    const a = +A.value, n = 360 / a, whole = Math.floor(n + 1e-9), exact = Math.abs(n - Math.round(n)) < 1e-9;
+    const cnt = exact ? Math.round(n) : whole + 1;
+    const vis = shown === null ? cnt : Math.min(shown, cnt);
+    const s = 128 * Math.min(1, 1.25 * Math.sin(Math.min(a, 90) * D2R) + 0.1);
+    const side = Math.min(128, 200 / (1 + Math.cos(a * D2R)));
+    let g = '';
+    for (let k = 0; k < vis; k++) {
+      const extra = !exact && k === cnt - 1;
+      const p = rhombus(side, a * D2R).map(q => rot(q, (k * a - 90 - a / 2) * D2R));
+      g += `<polygon points="${pts(p)}" fill="${extra ? 'none' : (k % 2 ? PAL.green : PAL.red)}" fill-opacity="${extra ? 0 : 0.9}" stroke="${extra ? PAL.red : '#fff'}" stroke-width="${extra ? 3 : 1.5}" ${extra ? 'stroke-dasharray="8 6"' : ''}/>`;
+    }
+    // angle arc on first
+    const r0 = 34, t0 = (-90 - a / 2) * D2R, t1 = (-90 + a / 2) * D2R;
+    g += `<path d="M ${r0 * Math.cos(t0)} ${r0 * Math.sin(t0)} A ${r0} ${r0} 0 0 1 ${r0 * Math.cos(t1)} ${r0 * Math.sin(t1)}" fill="none" stroke="${PAL.gold}" stroke-width="4"/>`;
+    g += `<text x="0" y="-${r0 + 10}" text-anchor="middle" font-size="18" font-weight="700" fill="${PAL.gold}" stroke="#13231c" stroke-width="3" paint-order="stroke">α</text>`;
+    if (on(diag) && vis > 0) {
+      const p = rhombus(side, a * D2R).map(q => rot(q, (-90 - a / 2) * D2R));
+      const m = [(p[0][0] + p[2][0]) / 2, (p[0][1] + p[2][1]) / 2];
+      g += `<line x1="${p[0][0]}" y1="${p[0][1]}" x2="${p[2][0]}" y2="${p[2][1]}" stroke="${PAL.gold}" stroke-width="3"/><line x1="${p[1][0]}" y1="${p[1][1]}" x2="${p[3][0]}" y2="${p[3][1]}" stroke="${PAL.gold}" stroke-width="3"/>`;
+      const u = [(p[2][0] - p[0][0]), (p[2][1] - p[0][1])], ul = Math.hypot(...u), e1 = [u[0] / ul * 12, u[1] / ul * 12], e2 = [-e1[1], e1[0]];
+      g += `<polyline points="${pts([[m[0] + e1[0], m[1] + e1[1]], [m[0] + e1[0] + e2[0], m[1] + e1[1] + e2[1]], [m[0] + e2[0], m[1] + e2[1]]])}" fill="none" stroke="#fff" stroke-width="2"/><text x="${m[0] + 18}" y="${m[1] - 14}" font-size="16" font-weight="700" fill="#fff" stroke="#13231c" stroke-width="3" paint-order="stroke">90°</text>`;
+    }
+    g += `<circle r="4" fill="${css('--ink') || '#13231c'}"/>`;
+    svg.innerHTML = g;
+    $('rAv').textContent = a + '°'; $('rRa').textContent = a + '°'; $('rRb').textContent = (180 - a) + '°';
+    $('rRn').textContent = exact ? Math.round(n) : f1(n);
+    const m = $('rMsg');
+    if (shown !== null && vis < cnt) { m.className = 'msg'; m.textContent = vis + ' × ' + a + '° = ' + vis * a + '°'; }
+    else if (exact) { m.className = 'msg ok'; m.textContent = `Κλείνει ακριβώς! ${Math.round(n)} × ${a}° = 360°`; }
+    else { m.className = 'msg no'; m.textContent = `Δεν κλείνει: ${whole} × ${a}° = ${whole * a}°, λείπουν ${360 - whole * a}° και ο επόμενος ρόμβος περισσεύει.`; }
+  };
+  A.addEventListener('input', () => { clearInterval(timer); shown = null; $('rPlay').textContent = '▶ Τοποθέτησε έναν-έναν'; draw(); });
+  toggle(diag, draw);
+  $('rPlay').addEventListener('click', () => {
+    clearInterval(timer);
+    const a = +A.value, n = 360 / a, cnt = Math.abs(n - Math.round(n)) < 1e-9 ? Math.round(n) : Math.floor(n) + 1;
+    shown = 0; draw();
+    timer = setInterval(() => { shown++; draw(); if (shown >= cnt) { clearInterval(timer); shown = null; draw(); } }, reduce ? 10 : 420);
+  });
+  draw();
+}
+
+/* ---------- 2. tree ---------- */
+{
+  const svg = $('tSvg'), N = $('tN'), sep = $('tSep'), grid = $('tGrid'), ang = $('tAng');
+  const fills = ['#f7d77c', '#bfe5cf', '#8fd0ae', '#bfe5cf', '#8fd0ae', '#bfe5cf', '#8fd0ae'];
+  const draw = () => {
+    const n = +N.value, L = 380, H = L * Math.sqrt(3) / 2, cx = 215, gap = on(sep) ? 14 : 0, top = 18;
+    const sh = H / n, u = L / n;
+    let g = '';
+    for (let i = 0; i < n; i++) {
+      const y0 = top + i * sh + i * gap, y1 = y0 + sh;
+      const wt = i * u / 2, wb = (i + 1) * u / 2;
+      const outline = i ? [[cx - wt, y0], [cx + wt, y0], [cx + wb, y1], [cx - wb, y1]] : [[cx, y0], [cx + wb, y1], [cx - wb, y1]];
+      g += `<g style="transition:transform .4s"><polygon points="${pts(outline)}" fill="${i ? fills[i] : fills[0]}" stroke="#13231c" stroke-width="2"/>`;
+      if (on(grid)) {
+        for (let j = 0; j <= i; j++) {
+          const x = cx - i * u / 2 + j * u;
+          g += `<polygon points="${pts([[x, y0], [x + u / 2, y1], [x - u / 2, y1]])}" fill="none" stroke="#13231c" stroke-opacity=".35" stroke-width="1"/>`;
+        }
+      }
+      g += `<text x="${cx + wb + 12}" y="${y1 - sh / 2 + 6}" font-size="18" font-weight="700" fill="currentColor">${2 * i + 1}</text>`;
+      if (on(ang) && i === Math.min(1, n - 1) && i > 0) {
+        g += `<text x="${cx - wb + 20}" y="${y1 - 7}" font-size="15" font-weight="700" fill="#c42f2f">60°</text><text x="${cx + wb - 48}" y="${y1 - 7}" font-size="15" font-weight="700" fill="#c42f2f">60°</text>`;
+        g += `<text x="${cx - wt - 6}" y="${y0 + 20}" font-size="15" font-weight="700" fill="#c42f2f">120°</text><text x="${cx + wt - 34}" y="${y0 + 20}" font-size="15" font-weight="700" fill="#c42f2f">120°</text>`;
+      }
+      if (on(ang) && i === 0) g += `<text x="${cx - 12}" y="${y1 - 8}" font-size="14" font-weight="700" fill="#c42f2f">60°</text>`;
+      g += '</g>';
+    }
+    const yb = top + H + (n - 1) * gap + gap;
+    g += `<rect x="${cx - 18}" y="${yb}" width="36" height="${Math.max(8, 410 - yb)}" fill="#8a5a2b" stroke="#13231c" stroke-width="2"/>`;
+    g += `<polygon points="${pts(Array.from({ length: 10 }, (_, k) => rot([0, k % 2 ? -7 : -17], k * 36 * D2R)).map(p => [p[0] + cx, p[1] + top - 2]))}" fill="${PAL.gold}" stroke="#13231c" stroke-width="1.5"/>`;
+    svg.innerHTML = g;
+    const odds = Array.from({ length: n }, (_, i) => 2 * i + 1);
+    $('tNv').textContent = n; $('tCounts').textContent = odds.join(', ');
+    $('tSum').textContent = n * n + ' = ' + n + '²';
+    $('tMsg').textContent = odds.join(' + ') + ' = ' + n * n + ' = ' + n + '²: το άθροισμα των πρώτων ' + n + ' περιττών είναι τετράγωνο!';
+  };
+  N.addEventListener('input', draw); toggle(sep, draw); toggle(grid, draw); toggle(ang, draw);
+  draw();
+}
+
+/* ---------- 3. two triangles ---------- */
+{
+  const svg = $('gSvg'), Rg = $('gR'), med = $('gMed'), cen = $('gCen');
+  const S = 250, R = S / Math.sqrt(3);
+  let bx = 80, by = 70, done = false, anim = null;
+  const tri = (cx, cy, deg) => [0, 1, 2].map(j => { const p = rot([0, -R], (j * 120 + deg) * D2R); return [p[0] + cx, p[1] + cy]; });
+  const medians = (cx, cy, deg, col) => [0, 1, 2].map(j => { const v = rot([0, -R], (j * 120 + deg) * D2R), m = rot([0, R / 2], (j * 120 + deg) * D2R); return `<line x1="${cx + v[0]}" y1="${cy + v[1]}" x2="${cx + m[0]}" y2="${cy + m[1]}" stroke="${col}" stroke-width="1.6" stroke-dasharray="7 5"/>`; }).join('');
+  const thirds = (cx, cy, deg) => { let s = ''; const P = tri(cx, cy, deg); for (let j = 0; j < 3; j++) { const a = P[j], b = P[(j + 1) % 3]; for (const t of [1 / 3, 2 / 3]) s += `<circle cx="${a[0] + (b[0] - a[0]) * t}" cy="${a[1] + (b[1] - a[1]) * t}" r="4" fill="#13231c"/>`; } return s; };
+  const draw = () => {
+    const deg = +Rg.value;
+    const near = Math.hypot(bx, by) < 14 && Math.abs(deg - 60) < 5;
+    if (near && !anim) { bx = 0; by = 0; Rg.value = 60; }
+    done = Math.hypot(bx, by) < 0.5 && +Rg.value === 60;
+    const d = +Rg.value;
+    let g = `<polygon points="${pts(tri(0, 0, 0))}" fill="${PAL.mint}" stroke="#145c43" stroke-width="3"/>`;
+    if (on(med)) g += medians(0, 0, 0, '#145c43');
+    g += thirds(0, 0, 0);
+    if (on(cen)) g += `<circle r="6" fill="#145c43"/>`;
+    g += `<g id="gB" style="cursor:grab"><polygon points="${pts(tri(bx, by, d))}" fill="${PAL.red}" fill-opacity=".55" stroke="#9b1e1e" stroke-width="3"/>`;
+    if (on(med)) g += medians(bx, by, d, '#9b1e1e');
+    if (on(cen)) g += `<circle cx="${bx}" cy="${by}" r="6" fill="#9b1e1e"/>`;
+    g += '</g>';
+    if (done) {
+      const hex = Array.from({ length: 6 }, (_, k) => rot([S / 3, 0], k * 60 * D2R));
+      g += `<polygon points="${pts(hex)}" fill="${PAL.gold}" fill-opacity=".55" stroke="#8a6508" stroke-width="2.5"/>`;
+      hex.forEach((p, k) => { if (k % 2 === 0) g += `<text x="${p[0] * 0.72}" y="${p[1] * 0.72 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#13231c">120°</text>`; });
+    }
+    g += `<text x="0" y="${R / 2 + 26}" text-anchor="middle" font-size="16" font-weight="700" fill="#145c43">Α</text>`;
+    svg.innerHTML = g;
+    $('gRv').textContent = d + '°';
+    const m = $('gMsg');
+    if (done) { m.className = 'msg ok'; m.textContent = 'Τέλεια! Τα κέντρα βάρους συμπίπτουν και στη μέση εμφανίζεται κανονικό εξάγωνο με γωνίες 120°.'; }
+    else { m.className = 'msg'; m.textContent = 'Απόσταση κέντρων: ' + Math.round(Math.hypot(bx, by)) + ' · Το Β πρέπει να γυρίσει κατά 60° και τα κέντρα να συμπέσουν.'; }
+  };
+  const toSvg = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  let drag = null;
+  svg.addEventListener('pointerdown', e => { if (!e.target.closest('#gB')) return; const p = toSvg(e); drag = [p.x - bx, p.y - by]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => { if (!drag) return; const p = toSvg(e); bx = Math.max(-200, Math.min(200, p.x - drag[0])); by = Math.max(-200, Math.min(200, p.y - drag[1])); draw(); });
+  const end = () => { drag = null; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  Rg.addEventListener('input', draw); toggle(med, draw); toggle(cen, draw);
+  $('gAuto').addEventListener('click', () => {
+    cancelAnimationFrame(anim);
+    const x0 = bx, y0 = by, r0 = +Rg.value, t0 = performance.now(), D = reduce ? 1 : 900;
+    const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - (1 - k) ** 3; bx = x0 * (1 - e); by = y0 * (1 - e); Rg.value = Math.round(r0 + (60 - r0) * e); if (k < 1) { anim = requestAnimationFrame(step); draw(); } else { anim = null; bx = 0; by = 0; Rg.value = 60; draw(); } };
+    anim = requestAnimationFrame(step);
+  });
+  draw();
+}
+
+/* ---------- 4. tetrahedron ---------- */
+{
+  const svg = $('eSvg'), F = $('eF'), spin = $('eSpin'), mid = $('eMid');
+  const r3 = Math.sqrt(3);
+  const A = [-1, r3 / 3, 0], B = [1, r3 / 3, 0], C = [0, -2 * r3 / 3, 0];
+  const Mab = [0, r3 / 3, 0], Mbc = [0.5, -r3 / 6, 0], Mac = [-0.5, -r3 / 6, 0];
+  const faces = [
+    { hinge: [Mac, Mbc], apex: C, col: [356, 62, 55], n: '1' },
+    { hinge: [Mac, Mab], apex: A, col: [150, 50, 38], n: '2' },
+    { hinge: [Mab, Mbc], apex: B, col: [150, 45, 50], n: '3' },
+  ];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const MAXF = Math.PI - Math.acos(1 / 3);
+  const rotAxis = (v, k, t) => add(add(mul(v, Math.cos(t)), mul(cross(k, v), Math.sin(t))), mul(k, dot(k, v) * (1 - Math.cos(t))));
+  let yaw = 25 * D2R, pitch = 20 * D2R, playing = null, spinT = null;
+  const view = p => { const x1 = p[0] * Math.cos(yaw) - p[1] * Math.sin(yaw), y1 = p[0] * Math.sin(yaw) + p[1] * Math.cos(yaw); return [x1, y1 * Math.cos(pitch) - p[2] * Math.sin(pitch), y1 * Math.sin(pitch) + p[2] * Math.cos(pitch)]; };
+  const draw = () => {
+    const t = +F.value / 100, phi = t * MAXF, Sc = 110 + 70 * t;
+    const polys = [{ P: [Mab, Mbc, Mac], col: [42, 78, 62], n: 'βάση' }];
+    faces.forEach(f => {
+      const [P, Q] = f.hinge, k0 = sub(Q, P), kl = Math.hypot(...k0), k = mul(k0, 1 / kl), v = sub(f.apex, P);
+      const sgn = cross(k, v)[2] > 0 ? 1 : -1;
+      const ap = add(P, rotAxis(v, k, sgn * phi));
+      polys.push({ P: [P, Q, ap], col: f.col, n: f.n });
+    });
+    const H = t * 0.2;
+    const items = polys.map(o => {
+      const V = o.P.map(p => view([p[0], p[1], p[2] - H]));
+      const z = V.reduce((s, p) => s + p[2], 0) / 3;
+      const nrm = cross(sub(V[1], V[0]), sub(V[2], V[0])), nl = Math.hypot(...nrm) || 1;
+      const light = 0.62 + 0.38 * Math.abs(nrm[2] / nl);
+      return { V, z, o, light };
+    }).sort((a, b) => a.z - b.z);
+    let g = '';
+    for (const it of items) {
+      const [h, s, l] = it.o.col;
+      const pp = it.V.map(p => [p[0] * Sc, p[1] * Sc]);
+      g += `<polygon points="${pts(pp)}" fill="hsl(${h} ${s}% ${Math.round(l * it.light + 8)}%)" stroke="#13231c" stroke-width="2" stroke-linejoin="round"/>`;
+      const c = pp.reduce((s, p) => [s[0] + p[0] / 3, s[1] + p[1] / 3], [0, 0]);
+      g += `<text x="${c[0]}" y="${c[1] + 6}" text-anchor="middle" font-size="${it.o.n.length > 1 ? 15 : 20}" font-weight="700" fill="#fff" stroke="#13231c" stroke-width="3" paint-order="stroke">${it.o.n}</text>`;
+    }
+    if (on(mid) && t < 0.02) {
+      [Mab, Mbc, Mac].forEach(m => { const p = view(m); g += `<circle cx="${p[0] * Sc}" cy="${p[1] * Sc}" r="6" fill="${PAL.gold}" stroke="#13231c" stroke-width="2"/>`; });
+    }
+    svg.innerHTML = g;
+    $('eFv').textContent = Math.round(t * 100) + '%';
+    const m = $('eMsg');
+    if (t > 0.995) { m.className = 'msg ok'; m.textContent = 'Έτοιμο! Euler: έδρες − ακμές + κορυφές = 4 − 6 + 4 = 2.'; }
+    else if (t < 0.01) { m.className = 'msg'; m.textContent = 'Τα κίτρινα σημεία είναι τα μέσα των πλευρών. Ενώνοντάς τα παίρνουμε 4 ίσα ισόπλευρα τρίγωνα.'; }
+    else { m.className = 'msg'; m.textContent = 'Οι έδρες 1, 2, 3 σηκώνονται γύρω από τις πλευρές της βάσης…'; }
+  };
+  F.addEventListener('input', () => { cancelAnimationFrame(playing); draw(); });
+  toggle(mid, draw);
+  $('ePlay').addEventListener('click', () => {
+    cancelAnimationFrame(playing);
+    const from = +F.value, to = from > 50 ? 0 : 100, t0 = performance.now(), D = reduce ? 1 : 1800;
+    $('ePlay').textContent = to ? '▶ Ξεδίπλωσέ το' : '▶ Δίπλωσέ το';
+    if (to) pitch = Math.max(pitch, 55 * D2R);
+    const step = t => { const k = Math.min(1, (t - t0) / D), e = k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2; F.value = Math.round(from + (to - from) * e); draw(); if (k < 1) playing = requestAnimationFrame(step); };
+    playing = requestAnimationFrame(step);
+    $('ePlay').textContent = to ? '▶ Ξεδίπλωσέ το' : '▶ Δίπλωσέ το';
+  });
+  toggle(spin, () => {
+    cancelAnimationFrame(spinT);
+    if (on(spin) && !reduce) { const loop = () => { yaw += 0.012; draw(); spinT = requestAnimationFrame(loop); }; spinT = requestAnimationFrame(loop); }
+  });
+  let last = null;
+  svg.addEventListener('pointerdown', e => { last = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => { if (!last) return; yaw += (e.clientX - last[0]) * 0.01; pitch = Math.max(0, Math.min(1.45, pitch + (e.clientY - last[1]) * 0.01)); last = [e.clientX, e.clientY]; draw(); });
+  svg.addEventListener('pointerup', () => last = null); svg.addEventListener('pointercancel', () => last = null);
+  draw();
+}
+
+/* ---------- 5. kites ---------- */
+{
+  const svg = $('kSvg'), N = $('kN'), Rr = $('kR'), diag = $('kDiag'), lab = $('kLab');
+  const cols = [PAL.red, PAL.green, PAL.gold, '#3b7fc4', '#1f6b4a', '#b4552d'];
+  const ang = (P, Q, Rp) => { const u = [Q[0] - P[0], Q[1] - P[1]], v = [Rp[0] - P[0], Rp[1] - P[1]]; return Math.acos((u[0] * v[0] + u[1] * v[1]) / Math.hypot(...u) / Math.hypot(...v)) * R2D; };
+  const draw = () => {
+    const n = +N.value, ratio = +Rr.value / 10, th = 360 / n * D2R;
+    const R = 205, r = R / ratio;
+    let g = '';
+    for (let k = 0; k < n; k++) {
+      const K = kite(r, R, th, (k * 360 / n - 90) * D2R);
+      g += `<polygon points="${pts(K)}" fill="${cols[k % cols.length]}" fill-opacity="${k ? 0.75 : 0.95}" stroke="#fff" stroke-width="2"/>`;
+    }
+    const K = kite(r, R, th, -90 * D2R);
+    const ra = 30, a0 = -90 * D2R - th / 2, a1 = -90 * D2R + th / 2;
+    g += `<path d="M ${ra * Math.cos(a0)} ${ra * Math.sin(a0)} A ${ra} ${ra} 0 0 1 ${ra * Math.cos(a1)} ${ra * Math.sin(a1)}" fill="none" stroke="#13231c" stroke-width="4"/>`;
+    if (on(diag)) {
+      g += `<line x1="${K[0][0]}" y1="${K[0][1]}" x2="${K[2][0]}" y2="${K[2][1]}" stroke="#13231c" stroke-width="2.5" stroke-dasharray="8 6"/><line x1="${K[1][0]}" y1="${K[1][1]}" x2="${K[3][0]}" y2="${K[3][1]}" stroke="#13231c" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+      const y = K[1][1];
+      g += `<polyline points="0,${y - 12} 12,${y - 12} 12,${y}" fill="none" stroke="#13231c" stroke-width="2"/><text x="16" y="${y - 16}" font-size="15" font-weight="700" fill="#13231c" stroke="#fff" stroke-width="3" paint-order="stroke">90°</text>`;
+    }
+    if (on(lab)) {
+      const L = (p, t, dx, dy) => `<text x="${p[0] + dx}" y="${p[1] + dy}" font-size="18" font-weight="700" fill="#13231c" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle">${t}</text>`;
+      g += L(K[0], 'Ο', 0, 24) + L(K[1], 'Β', -16, 4) + L(K[2], 'Κ', 0, -10) + L(K[3], 'Α', 16, 4);
+    }
+    svg.innerHTML = g;
+    const aO = 360 / n, aA = ang(K[3], K[0], K[2]), aT = ang(K[2], K[1], K[3]);
+    $('kNv').textContent = n; $('kRv').textContent = f1(ratio) + '×';
+    $('kO').textContent = f1(aO) + '°'; $('kA').textContent = Math.round(aA) + '°'; $('kT').textContent = Math.round(aT) + '°';
+    $('kS').textContent = Math.round(aO + 2 * aA + aT) + '°';
+  };
+  N.addEventListener('input', draw); Rr.addEventListener('input', draw); toggle(diag, draw); toggle(lab, draw);
+  draw();
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
